@@ -27,7 +27,9 @@ export class CustomerService {
   private baseUrl = environment.baseUrl + '/api/v1/customers';
 
   private getHeaders(): HttpHeaders {
-    const token = this.cookieManager.getToken('authToken');
+    // The application stores the auth token under the cookie name 'token'.
+    // Use the same name here to ensure Authorization headers are attached.
+    const token = this.cookieManager.getToken('token');
     return new HttpHeaders({
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`

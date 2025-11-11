@@ -8,17 +8,19 @@ import {Observable} from 'rxjs';
 })
 export class AuthService {
   http: HttpClient = inject(HttpClient);
-  private baseUrl = environment.baseUrl + '/api/v1/users'
 
   public login(email: any, password: any): Observable<any> {
-    return this.http.post(this.baseUrl + '/login', {
+    const loginUrl = environment.baseUrl + environment.loginEndpoint;
+    return this.http.post(loginUrl, {
       email: email, password: password
     })
   }
 
   public signup(fullName: any, email: any, password: any): Observable<any> {
-    return this.http.post(this.baseUrl + '/signup', {
-      fullName: fullName, email: email, password: password
+    // Backend expects the field name to be name (not fullName).
+    const signupUrl = environment.baseUrl + environment.signupEndpoint;
+    return this.http.post(signupUrl, {
+      name: fullName, email: email, password: password
     })
   }
 }

@@ -48,10 +48,14 @@ export class LoginComponent {
           this.router.navigate(['/dashboard/customers']); // Change to your desired route
         },
         error: (error) => {
-          // Handle error
+          // Handle error and show backend message when possible
           console.error('Login failed:', error);
+          const backendMessage = error?.error?.message || error?.error?.error || null;
+          if (backendMessage) {
+            alert(`Login failed: ${backendMessage}`);
+            return;
+          }
 
-          // Optional: Show error message to user
           if (error.status === 404) {
             alert('User not found. Please check your email.');
           } else if (error.status === 401) {

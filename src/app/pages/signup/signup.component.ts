@@ -98,6 +98,13 @@ export class SignupComponent {
           this.isLoading = false;
           console.error('Signup failed:', error);
 
+          // Show backend error message when available for easier debugging
+          const backendMessage = error?.error?.message || error?.error?.error || null;
+          if (backendMessage) {
+            alert(`Signup failed: ${backendMessage}`);
+            return;
+          }
+
           if (error.status === 409) {
             alert('User already exists with this email.');
           } else if (error.status === 500) {

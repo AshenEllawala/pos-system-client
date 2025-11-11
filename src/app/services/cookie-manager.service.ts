@@ -38,4 +38,11 @@ export class CookieManagerService {
     })
   }
 
+  public deleteToken(name: string) {
+    // remove cookie by name
+    if (this.cookieService.check(name)) {
+      this.cookieService.delete(name, '/');
+    }
+  }
+
 }
